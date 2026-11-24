@@ -1,6 +1,6 @@
 # Procrustes cross-validation
 
-<img src="logo.png" width="75" height="75" align="left" style="float:left;padding-right:10px;">Procrustes cross-validation (PCV) is a novel approach for validation of chemometric models. It generates a new dataset — *PV-set*, which can be used for validation of PCA/SIMCA/PCR/PLS models in the same way as with an independent validation set.
+<img src="logo.png" width="75" height="75" align="left" style="float:left;padding-right:10px;">Procrustes cross-validation (PCV) is a novel approach for validation of chemometric models. It generates a new dataset — *PV-set*, which can be used for validation of PCA/SIMCA/PCR/PLS models, as well as models for three-way data, in the same way as with an independent validation set.
 
 You can learn more about the method in [this paper](https://doi.org/10.1016/j.aca.2023.341096). The paper is Open Access and is freely available for everyone. For more information see *References* section below.
 
@@ -13,7 +13,9 @@ Our recent research published in pre-print ([arXiv:2312.04911v1](https://arxiv.o
 
 ## Release notes
 
-Last minor update (1.2.x) was released on 3rd of December, 2025 for R and Python languages and on 23rd of November, 2026 for MATLAB (together with a bug-fix release 1.2.2 for Python). It contains small improvements related to stability and preventing situations when NaN values can
+Last minor update (1.3.0) was released in November, 2026 for R, Python and MATLAB. It adds PCV for three-way data, for example fluorescence excitation-emission matrices (EEM). There are three methods: `pcv3wfu()` (full unfolding), `pcv3wbu()` (block unfolding) and `pcv3whsv()` (based on HO-SVD). The methods are described in S. Kucheryavskiy, *Procrustes cross-validation for three-way data* (submitted). See the description for each language for details. The update also limits the number of components by the largest cross-validation segment, so manual splits with segments of different size work correctly.
+
+Previous minor update (1.2.x) was released on 3rd of December, 2025 for R and Python languages and on 23rd of November, 2026 for MATLAB (together with a bug-fix release 1.2.2 for Python). It contains small improvements related to stability and preventing situations when NaN values can
 be generated (e.g. during scaling or normalization).
 
 Version 1.1.0 introduced an experimental parameter, *CV scope*, which can be `"global"` or `"local"`. By default a *global* scope is used, so all local models have the same center as the global model in the original variable space. In this case all local calibration sets are autoscaled using globally computed mean and standard deviation values. This implementation is also described in [the paper](https://doi.org/10.1016/j.aca.2023.341096).
@@ -44,6 +46,8 @@ Please cite the paper [3] if you use PCV in your projects.
 2. Pomerantsev A. L., Rodionova O. Ye. *Procrustes Cross-Validation of short datasets in PCA context.* Talanta, 226, 2021. DOI: [10.1016/j.talanta.2021.122104](https://doi.org/10.1016/j.talanta.2021.122104)
 
 3. Kucheryavskiy S., Rodionova, O., & Pomerantsev, A. *Procrustes Cross-Validation of multivariate regression model*. Analytica Chimica Acta, 1255, 2023 [10.1016/j.aca.2023.341096](https://doi.org/10.1016/j.aca.2023.341096).
+
+4. Kucheryavskiy S. *Procrustes cross-validation for three-way data* (submitted). Describes PCV for three-way data (methods FU, BU and HSV).
 
 
 ## Bugs and improvements

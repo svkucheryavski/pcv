@@ -2,7 +2,7 @@
 
 Package `prcv` implements [Procrustes cross-validation](https://github.com/svkucheryavski/pcv) in Python language.
 
-Last version of the package (1.2.2) was released in November, 2026. It fixes several bugs: columns with constant values were not handled correctly during scaling, a response given as a one-dimensional array was not accepted, PLS could fail when the number of components had to be reduced, and rounding errors could flip the signs of local loadings. NumPy and SciPy are now installed automatically as dependencies. See details in the overall [project description](https://github.com/svkucheryavski/pcv).
+Last version of the package (1.3.0) was released in November, 2026. It adds PCV for three-way data, see section [Three-way data](#three-way-data) below. It also limits the number of components by the largest cross-validation segment, so manual splits with segments of different size work correctly (before, such splits could give an error). See details in the overall [project description](https://github.com/svkucheryavski/pcv).
 
 ## Getting started
 
@@ -63,5 +63,43 @@ Download all files and make sure all files are located in the same folder in ord
 
 
 The package code will be improved and extended gradually. If you found a bug please report using [issues](https://github.com/svkucheryavski/pcv/issues) or send an email.
+
+
+## Three-way data
+
+From version 1.3.0 the package also implements PCV for three-way data, for example fluorescence excitation-emission matrices (EEM), where every sample is a matrix (e.g. excitation wavelengths x emission wavelengths). The calibration set is a 3D Numpy array with samples in the first mode. There are three methods:
+
+* `pcv3wfu()` unfolds every sample to a vector and generates PV-set with PCA based PCV (full unfolding, FU).
+
+* `pcv3wbu()` splits the array into blocks along mode 2 or mode 3 and generates PV-set for each block with PCA based PCV, using the same split of the samples (block unfolding, BU).
+
+* `pcv3whsv()` is based on HO-SVD (Tucker2) model with components in modes 2 and 3 (HSV). Projected onto the global HO-SVD model, the PV-set gives the same scores and orthogonal distances as cross-validation of this model.
+
+All three functions return PV-set as a 3D array of the same size as the calibration set, in the original units. Function `pcv3whsv()` also returns a dictionary with additional information (e.g. how the local components were matched to the global ones):
+
+```python
+from prcv.pcv3w import pcv3wfu, pcv3wbu, pcv3whsv
+
+cv = {'type': 'ven', 'nseg': 4}
+
+# full unfolding
+Xpv = pcv3wfu(X, ncomp = 20, cv = cv)
+
+# block unfolding along mode 2
+Xpv = pcv3wbu(X, mode = 2, ncomp = 10, cv = cv)
+
+# HO-SVD based method with 6 x 6 components
+Xpv, info = pcv3whsv(X, ncomp = (6, 6), cv = cv)
+```
+
+Parameter `cv` works the same way as for the two-way methods. All three functions also have parameter `seed`, which makes random splits and random parts of the PV-set reproducible.
+
+Two practical recommendations:
+
+* HSV PV-set is a good choice in general. For validation of PARAFAC and Tucker3 models it can be replaced with FU PV-set.
+
+* Generate PV-set with more components than the largest model you are going to validate. A PV-set carries the sampling variation only within the subspace it was generated in.
+
+The methods are described in: S. Kucheryavskiy, *Procrustes cross-validation for three-way data* (submitted).
 
 

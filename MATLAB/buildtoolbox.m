@@ -1,7 +1,7 @@
 % Build the toolbox file (.mltbx) for File Exchange.
 % Run from the MATLAB folder of the repository (works in MATLAB Online too, R2023a or newer).
 
-version = "1.2.0";
+version = "1.3.0";
 root = string(pwd);
 
 % the same GUID as in pcv.prj, so the new file updates the installed toolbox
@@ -16,7 +16,7 @@ end
 
 opts.AuthorName = "Sergey Kucheryavskiy";
 opts.AuthorEmail = "svkucheryavski@gmail.com";
-opts.Summary = "Set of methods for generating Procrustes validation sets for PCA/SIMCA, PCR and PLS models.";
+opts.Summary = "Set of methods for generating Procrustes validation sets for PCA/SIMCA, PCR and PLS models and for three-way data.";
 % R2026b replaced Description with Readme
 if isprop(opts, "Readme")
    opts.Readme = fullfile(root, "README.md");
@@ -25,7 +25,8 @@ else
       "It makes possible to generate a new dataset, named ""PV-set"" and use it for validation of models " + ...
       "in the same way as with an independent validation set. The current implementation supports " + ...
       "Principal Component Analysis (method ""pcvpca()""), Principal Component Regression (method ""pcvpcr()"") " + ...
-      "and Partial Least Squares (method ""pcvpls()"") models." + newline + newline + ...
+      "and Partial Least Squares (method ""pcvpls()"") models, as well as three-way data (methods ""pcv3wfu()"", " + ...
+      """pcv3wbu()"" and ""pcv3whsv()"")." + newline + newline + ...
       "Check Getting started documentation and see more details here: https://github.com/svkucheryavski/pcv.";
 end
 
