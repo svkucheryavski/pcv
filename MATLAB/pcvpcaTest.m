@@ -74,8 +74,12 @@ function testMoreThan30Components(testCase)
    verifyEqual(testCase, qpv, qcv, 'RelTol', 10^-6);
    verifyEqual(testCase, sum(Tpv.^2, 2), tcv, 'RelTol', 10^-6);
 
-   % default number of components stays 30
-   verifyEqual(testCase, pcvpca(X), pcvpca(X, 30), 'AbsTol', 10^-10);
+   % default number of components stays 30 (same random orthogonal part)
+   rng(1);
+   Xpvdef = pcvpca(X);
+   rng(1);
+   Xpv30 = pcvpca(X, 30);
+   verifyEqual(testCase, Xpvdef, Xpv30, 'AbsTol', 10^-10);
 end
 
 function testCornData(testCase)
