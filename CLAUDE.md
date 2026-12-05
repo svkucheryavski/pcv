@@ -124,7 +124,7 @@ Return values: R returns the array with attributes (HSV: `ncomp`, `cvind`, `orth
 Rules that must stay the same in all three languages:
 - **Preprocessing (HSV):** centering subtracts the mean slab; values constant over the samples are then set to exactly 0. Scaling within modes (`"none"`, `"mode2"`, `"mode3"`, `"both"`; for `"both"` mode 2 first, then mode 3 on the mode-2-scaled data). A variable has zero variance only if all its values are equal, and scaling it gives an error. No tolerance.
 - **Numerical rank:** singular values above `sqrt(eps) * s1`; the number of components is reduced (with a warning) to what the global and all local models can supply.
-- **Component limit in two-way `pcvpca`/`pcvreg`:** `nrows - (largest segment) - 1` (uneven manual splits are handled); error if it is below 1 (a local calibration set with fewer than 2 rows). The default number of components is 30 (or less), but more can be asked for in all languages (MATLAB `pcvpca` capped at 30 up to 1.3.0, fixed on branch `patch-1.3.1`).
+- **Component limit in two-way `pcvpca`/`pcvreg`:** `nrows - (largest segment) - 1` (uneven manual splits are handled); error if it is below 1 (a local calibration set with fewer than 2 rows). The default number of components is 30 (or less), but more can be asked for in all languages (MATLAB `pcvpca` capped at 30 up to 1.3.0, fixed in 1.3.1).
 
 Deliberately left out of 1.3.0: local CV scope, blockwise orthogonal part and PRESS for three-way data; Tucker2 fit/predict functions.
 
@@ -178,6 +178,6 @@ Notes for next releases:
 - Optional: add the three-way methods to `MATLAB/doc/GettingStarted.mlx`.
 
 Open items for later:
-- MATLAB 1.3.1 (bug-fix, from branch `patch-1.3.1`): `pcvpca` 30-component cap removed (test `testMoreThan30Components`), HSV score-distance notes in help. Version set in `buildtoolbox.m` and `pcv.prj`, release notes in `MATLAB/README.md` and `README.md`. Steps: merge into `master`, build the `.mltbx` in a fresh MATLAB Online clone, download and commit it locally, upload to File Exchange, tag `matlab-1.3.1`.
+- MATLAB 1.3.1 on File Exchange (5 December 2026), tag `matlab-1.3.1`: bug-fix, `pcvpca` 30-component cap removed, HSV score-distance notes in help.
 - R and Python stay at 1.3.0: since then only their help, READMEs and `R/demo3w.R` changed (HSV score-distance notes). Release them with the next code change.
 - HSV PV-set gives much larger score distances (h) on the HO-SVD model than an independent test set (weak score directions magnify small local-vs-global rotations); orthogonal distances are fine. The generator stays as it is; help, READMEs and `R/demo3w.R` now explain it. A regularized h for the HO-SVD model is to be studied for the paper revision (paper repo backlog, scripts in its `Version 2/Code/hsv_h_study/`).
