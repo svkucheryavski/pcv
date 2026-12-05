@@ -174,9 +174,9 @@ Version 1.3.0 (three-way methods plus two-way fixes) is released in all three la
 - Branch `three-way` is merged and can be deleted.
 
 Notes for next releases:
-- MATLAB Online: git there fails on the `.mltbx` file (commit crashed, discardChanges gave a hashing error). Download the built file and commit it locally; if its copy gets stuck, delete `/MATLAB Drive/pcv` and run `gitclone` again.
+- MATLAB Online: its git is unreliable (commit crashed on the `.mltbx`; discardChanges, status and pull gave "error reading file for hashing", and pull left a mangled test file). Before each test run delete `/MATLAB Drive/pcv` and clone fresh: `gitclone("https://github.com/svkucheryavski/pcv.git", "/MATLAB Drive/pcv", Branch="<branch>")` (this worked). Never commit there: download a built `.mltbx` and commit it locally.
 - Optional: add the three-way methods to `MATLAB/doc/GettingStarted.mlx`.
 
 Open items for later:
-- MATLAB `pcvpca` 30-component cap removed on branch `patch-1.3.1` (test `testMoreThan30Components`); goes into the next MATLAB release.
+- Branch `patch-1.3.1` (pushed, all MATLAB Online tests pass): MATLAB `pcvpca` 30-component cap removed (test `testMoreThan30Components`), HSV score-distance notes in help/READMEs/demo. Merge into `master`, then release 1.3.1 when ready.
 - HSV PV-set gives much larger score distances (h) on the HO-SVD model than an independent test set (weak score directions magnify small local-vs-global rotations); orthogonal distances are fine. The generator stays as it is; help, READMEs and `R/demo3w.R` now explain it. A regularized h for the HO-SVD model is to be studied for the paper revision (paper repo backlog, scripts in its `Version 2/Code/hsv_h_study/`).
