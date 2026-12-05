@@ -165,21 +165,17 @@ Files: R `R/R/pcv3w.R` (+ `R/demo3w.R`, excluded from the build), Python `Python
 - Code review procedure for new code: 3 independent Opus reviewers (effort high), judge their findings, fix, repeat until they converge; then Codex once as a second opinion (`codex exec --sandbox read-only ... - < prompt.md`; give the prompt on stdin, otherwise it waits for input).
 - Deferred work goes to `docs/backlog/` (one file per item).
 
-## Status (24 November 2026)
+## Status (5 December 2026)
 
-Released before this work: R 1.2.0 (`r-1.2.0`), Python 1.2.2 (`python-1.2.2`), MATLAB 1.2.0 (`matlab-1.2.0`).
+Version 1.3.0 (three-way methods plus two-way fixes) is released in all three languages from `master`:
+- R 1.3.0 on CRAN (accepted 5 December 2026), tag `r-1.3.0`.
+- Python 1.3.0 on PyPI, tag `python-1.3.0`.
+- MATLAB 1.3.0 on File Exchange, tag `matlab-1.3.0`.
+- Branch `three-way` is merged and can be deleted.
 
-Done on branch `three-way` (not merged to `master` yet):
-- Three-way methods in R, Python and MATLAB, with tests and R reference files; two review rounds per language plus Codex.
-- Two-way fixes in all three languages: component limit from the largest segment; clear error for local sets with fewer than 2 rows; R `pcvpca`/`pcvreg` use the first repetition (with a warning) if `cv` asks for several.
-- All tests pass: R, Python, MATLAB Online, and the private Juices runs (R and Python).
-- Release 1.3.0 prepared: versions (R DESCRIPTION date 2026-11-24, Python `pyproject.toml`, MATLAB `buildtoolbox.m` and `pcv.prj`), release notes in all READMEs (they say "November, 2026"; change if a release slips), Python 1.3.0 sdist and wheel in `Python/dist/` (twine check passed), R tarball `.releases/pcv_1.3.0.tar.gz` (`.releases/` is not tracked; `R CMD check --as-cran` found no package problems).
-
-Left to do (user, in this order):
-1. Push `three-way`, then merge into `master` when ready.
-2. R: optionally run a remote check (`devtools::check_win_devel()`), tag `r-1.3.0`, submit `.releases/pcv_1.3.0.tar.gz` to CRAN (rebuild it if anything in `R/` changed).
-3. Python: tag `python-1.3.0`, `twine upload Python/dist/prcv-1.3.0*`.
-4. MATLAB: in MATLAB Online run `buildtoolbox`, commit the new `.mltbx`, tag `matlab-1.3.0`, upload to File Exchange. Optional: add the three-way methods to `MATLAB/doc/GettingStarted.mlx`.
+Notes for next releases:
+- MATLAB Online: git there fails on the `.mltbx` file (commit crashed, discardChanges gave a hashing error). Download the built file and commit it locally; if its copy gets stuck, delete `/MATLAB Drive/pcv` and run `gitclone` again.
+- Optional: add the three-way methods to `MATLAB/doc/GettingStarted.mlx`.
 
 Open items for later:
 - `docs/backlog/matlab-pcvpca-caps-components-at-30.md` (MATLAB `pcvpca` caps components at 30, R and Python do not).
