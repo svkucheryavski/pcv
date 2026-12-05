@@ -4,7 +4,7 @@ function Xpv = pcvpca(X, nComp, Center, Scale, CV, CVScope)
 % Arguments:
 % ----------
 % X         matrix with calibration set
-% nComp     number of components for PCA decomposition
+% nComp     number of components for PCA decomposition (default: 30 or the largest possible)
 % Center    logical, mean center data columns or not
 % Scale     logical, standardize data columns or not
 % CV        defines cross-validation splits pattern (see description)
@@ -68,12 +68,15 @@ function Xpv = pcvpca(X, nComp, Center, Scale, CV, CVScope)
    nSeg = max(ind);
 
    % the largest segment gives the smallest local calibration set
-   maxNComp = min([nRows - max(accumarray(ind(:), 1)) - 1, nCols, 30]);
+   maxNComp = min([nRows - max(accumarray(ind(:), 1)) - 1, nCols]);
    if maxNComp < 1
       error('pcvpca: each local calibration set must have at least 2 rows, check the cross-validation split.');
    end
 
-   if nargin < 2 || nComp > maxNComp
+   % 30 is only the default, like in R and Python
+   if nargin < 2 || isempty(nComp)
+      nComp = min(maxNComp, 30);
+   elseif nComp > maxNComp
       nComp = maxNComp;
    end
 

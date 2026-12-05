@@ -43,6 +43,41 @@ function testEdgeCases(testCase)
    verifyError(testCase, @() pcvpca(Xu, 1, true, false, [ones(19, 1); 2]), ?MException);
 end
 
+function testMoreThan30Components(testCase)
+% more than 30 components: PV-set must reproduce cross-validation distances
+
+   d = load('corn.mat');
+   X = d.X;
+   [nRows, nCols] = size(X);
+   A = 40;
+   cv = {"ven", 4};
+
+   Xpv = pcvpca(X, A, true, false, cv);
+   Xs = X - mean(X);
+   Xpvs = Xpv - mean(X);
+   [~, ~, P] = svds(Xs, A);
+
+   % cross-validation with the global model's centering
+   ind = crossval(cv, nRows);
+   qcv = zeros(nRows, 1);
+   tcv = zeros(nRows, 1);
+   for k = 1:max(ind)
+      [~, ~, Pk] = svds(Xs(ind ~= k, :), A);
+      Xk = Xs(ind == k, :);
+      Tk = Xk * Pk;
+      qcv(ind == k) = sum((Xk - Tk * Pk').^2, 2);
+      tcv(ind == k) = sum(Tk.^2, 2);
+   end
+
+   Tpv = Xpvs * P;
+   qpv = sum((Xpvs - Tpv * P').^2, 2);
+   verifyEqual(testCase, qpv, qcv, 'RelTol', 10^-6);
+   verifyEqual(testCase, sum(Tpv.^2, 2), tcv, 'RelTol', 10^-6);
+
+   % default number of components stays 30
+   verifyEqual(testCase, pcvpca(X), pcvpca(X, 30), 'AbsTol', 10^-10);
+end
+
 function testCornData(testCase)
 % runs tests for Corn dataset
 
