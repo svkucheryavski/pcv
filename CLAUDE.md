@@ -124,7 +124,7 @@ Return values: R returns the array with attributes (HSV: `ncomp`, `cvind`, `orth
 Rules that must stay the same in all three languages:
 - **Preprocessing (HSV):** centering subtracts the mean slab; values constant over the samples are then set to exactly 0. Scaling within modes (`"none"`, `"mode2"`, `"mode3"`, `"both"`; for `"both"` mode 2 first, then mode 3 on the mode-2-scaled data). A variable has zero variance only if all its values are equal, and scaling it gives an error. No tolerance.
 - **Numerical rank:** singular values above `sqrt(eps) * s1`; the number of components is reduced (with a warning) to what the global and all local models can supply.
-- **Component limit in two-way `pcvpca`/`pcvreg`:** `nrows - (largest segment) - 1` (uneven manual splits are handled); error if it is below 1 (a local calibration set with fewer than 2 rows). MATLAB `pcvpca` also caps at 30 (known difference, see `docs/backlog/`).
+- **Component limit in two-way `pcvpca`/`pcvreg`:** `nrows - (largest segment) - 1` (uneven manual splits are handled); error if it is below 1 (a local calibration set with fewer than 2 rows). The default number of components is 30 (or less), but more can be asked for in all languages (MATLAB `pcvpca` capped at 30 up to 1.3.0, fixed on branch `patch-1.3.1`).
 
 Deliberately left out of 1.3.0: local CV scope, blockwise orthogonal part and PRESS for three-way data; Tucker2 fit/predict functions.
 
@@ -178,5 +178,5 @@ Notes for next releases:
 - Optional: add the three-way methods to `MATLAB/doc/GettingStarted.mlx`.
 
 Open items for later:
-- `docs/backlog/matlab-pcvpca-caps-components-at-30.md` (MATLAB `pcvpca` caps components at 30, R and Python do not).
-- HSV PV-set gives larger score distances (h) on the HO-SVD model than an independent test set when the model has many more components than the data's real complexity; orthogonal distances are fine. Tracked in the paper repo's backlog; may need a sentence in the help or a method change.
+- MATLAB `pcvpca` 30-component cap removed on branch `patch-1.3.1` (test `testMoreThan30Components`); goes into the next MATLAB release.
+- HSV PV-set gives much larger score distances (h) on the HO-SVD model than an independent test set (weak score directions magnify small local-vs-global rotations); orthogonal distances are fine. The generator stays as it is; help, READMEs and `R/demo3w.R` now explain it. A regularized h for the HO-SVD model is to be studied for the paper revision (paper repo backlog, scripts in its `Version 2/Code/hsv_h_study/`).

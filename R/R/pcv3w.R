@@ -145,6 +145,16 @@ pcv3wbu <- function(X3w, mode = 2, ncomp = min(dim(X3w)[1] - 1, dim(X3w)[if (mod
 #' components. The numbers of components for which this holds are returned in attribute
 #' \code{valid.subranks}, and the function gives a warning if some of them are missing.
 #'
+#' Score distances need care. Projected on the HO-SVD model, the PV-set reproduces cross-validation
+#' with the score metric of the global model. The \code{R2 x R3} scores of the model often have
+#' directions where the calibration samples barely vary (e.g. 9 scores for data with 3 real
+#' components). Small differences between the local and the global models are strongly magnified
+#' in these directions, so the score distances of the PV-set can be much larger than for an
+#' independent test set, also for a model of the right size. Orthogonal distances are not affected.
+#' Large score distances on the HO-SVD model alone are therefore not a sign of overfitting. A
+#' similar, usually weaker, effect can be seen for PARAFAC models with more components than the
+#' data really have.
+#'
 #' @return
 #' Three-way array with PV-set, same dimension as \code{X3w}, with attributes:
 #' \code{ncomp} (number of components actually used), \code{cvind} (segment index of each

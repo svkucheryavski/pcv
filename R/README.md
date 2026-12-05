@@ -90,10 +90,12 @@ Xpv <- pcv3whsv(X, ncomp = c(6, 6), cv = list("ven", 4))
 
 Parameter `cv` works the same way as for the two-way methods. All three functions also have parameter `seed`, which makes random splits and random parts of the PV-set reproducible.
 
-Two practical recommendations:
+Three practical recommendations:
 
 * HSV PV-set is a good choice in general. For validation of PARAFAC and Tucker3 models it can be replaced with FU PV-set.
 
 * Generate PV-set with more components than the largest model you are going to validate. A PV-set carries the sampling variation only within the subspace it was generated in.
+
+* Score distances of HSV PV-set projected onto the HO-SVD model can be much larger than for an independent test set, also for a model of the right size. The model often has score directions where the calibration samples barely vary, and small differences between local and global models are strongly magnified there. Do not judge the model complexity by these score distances alone, see the help for `pcv3whsv` for details.
 
 File `demo3w.R` contains a demo code with simulated EEM data, which shows how to generate the PV-sets and use them for validation of a three-way model. The methods are described in: S. Kucheryavskiy, *Procrustes cross-validation for three-way data* (submitted).

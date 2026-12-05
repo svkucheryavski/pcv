@@ -202,6 +202,16 @@ def pcv3whsv(X: np.ndarray,
     global ones across the boundary of the first r2 (or r3) components. The numbers of components
     for which this holds are given in `info['valid_subranks']`, and the method gives a warning if
     some of them are missing.
+
+    Score distances need care. Projected on the HO-SVD model, the PV-set reproduces
+    cross-validation with the score metric of the global model. The R2 x R3 scores of the model
+    often have directions where the calibration samples barely vary (e.g. 9 scores for data with
+    3 real components). Small differences between the local and the global models are strongly
+    magnified in these directions, so the score distances of the PV-set can be much larger than
+    for an independent test set, also for a model of the right size. Orthogonal distances are not
+    affected. Large score distances on the HO-SVD model alone are therefore not a sign of
+    overfitting. A similar, usually weaker, effect can be seen for PARAFAC models with more
+    components than the data really have.
     """
 
     if orth not in ('random', 'canonical'):

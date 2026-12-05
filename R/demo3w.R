@@ -111,9 +111,11 @@ hosvd <- function(X, R2, R3, center = TRUE) {
 
    # SVD of the calibration scores is needed to compute score distances
    T <- t(sapply(seq_len(d[1]), function(i) as.vector(crossprod(U2, Xc[i, , ]) %*% U3)))
+   # directions with (numerically) zero variance are ignored
    s <- svd(T, nu = 0)
-   m$V <- s$v
-   m$s <- s$d
+   keep <- s$d > sqrt(.Machine$double.eps) * s$d[1]
+   m$V <- s$v[, keep, drop = FALSE]
+   m$s <- s$d[keep]
    return(m)
 }
 
@@ -149,8 +151,12 @@ plotdist <- function(m, X, Xpv, main) {
 ## Two models are shown: with 2 x 2 components and with 6 x 6 components. For the
 ## first model the distances of the PV-set are similar to the calibration set. For
 ## the second model the score distances of the PV-set are much larger, as they are
-## in cross-validation: the extra components describe variation which changes when
-## some of the samples are removed, so the model is too complex.
+## in cross-validation with the score metric of the global model. Only a small part
+## of this is real: 36 scores estimated from 60 samples give larger score distances
+## also for new samples (about 3 times larger). Most of it comes from score directions
+## where the calibration samples barely vary: small differences between the local
+## and the global models are strongly magnified there. So do not judge the model
+## complexity by the score distances on the HO-SVD model alone (see ?pcv3whsv).
 par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
 plotdist(hosvd(X, 2, 2), X, Xpv.hsv, "HO-SVD model, 2 x 2 components")
 plotdist(hosvd(X, 6, 6), X, Xpv.hsv, "HO-SVD model, 6 x 6 components")
