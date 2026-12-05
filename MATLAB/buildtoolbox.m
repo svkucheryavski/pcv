@@ -1,7 +1,7 @@
 % Build the toolbox file (.mltbx) for File Exchange.
 % Run from the MATLAB folder of the repository (works in MATLAB Online too, R2023a or newer).
 
-version = "1.3.0";
+version = "1.3.1";
 root = string(pwd);
 
 % the same GUID as in pcv.prj, so the new file updates the installed toolbox

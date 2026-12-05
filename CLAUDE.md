@@ -178,5 +178,6 @@ Notes for next releases:
 - Optional: add the three-way methods to `MATLAB/doc/GettingStarted.mlx`.
 
 Open items for later:
-- Branch `patch-1.3.1` (pushed, all MATLAB Online tests pass): MATLAB `pcvpca` 30-component cap removed (test `testMoreThan30Components`), HSV score-distance notes in help/READMEs/demo. Merge into `master`, then release 1.3.1 when ready.
+- MATLAB 1.3.1 (bug-fix, from branch `patch-1.3.1`): `pcvpca` 30-component cap removed (test `testMoreThan30Components`), HSV score-distance notes in help. Version set in `buildtoolbox.m` and `pcv.prj`, release notes in `MATLAB/README.md` and `README.md`. Steps: merge into `master`, build the `.mltbx` in a fresh MATLAB Online clone, download and commit it locally, upload to File Exchange, tag `matlab-1.3.1`.
+- R and Python stay at 1.3.0: since then only their help, READMEs and `R/demo3w.R` changed (HSV score-distance notes). Release them with the next code change.
 - HSV PV-set gives much larger score distances (h) on the HO-SVD model than an independent test set (weak score directions magnify small local-vs-global rotations); orthogonal distances are fine. The generator stays as it is; help, READMEs and `R/demo3w.R` now explain it. A regularized h for the HO-SVD model is to be studied for the paper revision (paper repo backlog, scripts in its `Version 2/Code/hsv_h_study/`).

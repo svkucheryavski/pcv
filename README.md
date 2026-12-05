@@ -15,6 +15,8 @@ Our recent research published in pre-print ([arXiv:2312.04911v1](https://arxiv.o
 
 Last minor update (1.3.0) was released in December, 2026 for R, Python and MATLAB. It adds PCV for three-way data, for example fluorescence excitation-emission matrices (EEM). There are three methods: `pcv3wfu()` (full unfolding), `pcv3wbu()` (block unfolding) and `pcv3whsv()` (based on HO-SVD). The methods are described in S. Kucheryavskiy, *Procrustes cross-validation for three-way data* (submitted). See the description for each language for details. The update also limits the number of components by the largest cross-validation segment, so manual splits with segments of different size work correctly.
 
+A bug-fix release 1.3.1 for MATLAB followed in December, 2026: `pcvpca` no longer limits the number of components to 30 (as in R and Python), and the help for `pcv3whsv` explains how to interpret score distances of HSV PV-set on the HO-SVD model.
+
 Previous minor update (1.2.x) was released on 3rd of December, 2025 for R and Python languages and on 23rd of November, 2026 for MATLAB (together with a bug-fix release 1.2.2 for Python). It contains small improvements related to stability and preventing situations when NaN values can
 be generated (e.g. during scaling or normalization).
 
