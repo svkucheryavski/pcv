@@ -2,7 +2,7 @@
 
 This part of repository contains implementation of [Procrustes cross-validation](https://github.com/svkucheryavski/pcv) in MATLAB as a dedicated toolbox.
 
-Last version of the toolbox (1.3.0) was released in November, 2026. It adds PCV for three-way data, see section [Three-way data](#three-way-data) below. It also limits the number of components by the largest cross-validation segment, so manual splits with segments of different size work correctly. Version 1.2.0 (November, 2026) contained stability fixes for columns with constant values and for signs of local loadings. Version 1.1.0 (August, 2023) introduced an experimental feature — CV scope. See details about this feature in the overall [project description](https://github.com/svkucheryavski/pcv).
+Last version of the toolbox (1.3.0) was released in December, 2026. It adds PCV for three-way data, see section [Three-way data](#three-way-data) below. It also limits the number of components by the largest cross-validation segment, so manual splits with segments of different size work correctly. Version 1.2.0 (November, 2026) contained stability fixes for columns with constant values and for signs of local loadings. Version 1.1.0 (August, 2023) introduced an experimental feature — CV scope. See details about this feature in the overall [project description](https://github.com/svkucheryavski/pcv).
 
 ## Getting started
 

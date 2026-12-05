@@ -2,7 +2,7 @@
 
 Package `prcv` implements [Procrustes cross-validation](https://github.com/svkucheryavski/pcv) in Python language.
 
-Last version of the package (1.3.0) was released in November, 2026. It adds PCV for three-way data, see section [Three-way data](#three-way-data) below. It also limits the number of components by the largest cross-validation segment, so manual splits with segments of different size work correctly (before, such splits could give an error). See details in the overall [project description](https://github.com/svkucheryavski/pcv).
+Last version of the package (1.3.0) was released in December, 2026. It adds PCV for three-way data, see section [Three-way data](#three-way-data) below. It also limits the number of components by the largest cross-validation segment, so manual splits with segments of different size work correctly (before, such splits could give an error). See details in the overall [project description](https://github.com/svkucheryavski/pcv).
 
 ## Getting started
 
